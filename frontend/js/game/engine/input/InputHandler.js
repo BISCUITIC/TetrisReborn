@@ -1,23 +1,18 @@
-const GameAction = Object.freeze({
-    MOVE_LEFT: "moveLeft",
-    MOVE_RIGHT: "moveRight",
-    SOFT_DROP: "softDrop",
-    ROTATE_CW: "rotateCW",
-});
+import InputFrame, { InputAction } from "./InputFrame.js";
 
 const KEY_BINDINGS = Object.freeze({
-    KeyA: GameAction.MOVE_LEFT,
-    ArrowLeft: GameAction.MOVE_LEFT,
+    KeyA: InputAction.MOVE_LEFT,
+    ArrowLeft: InputAction.MOVE_LEFT,
 
-    KeyD: GameAction.MOVE_RIGHT,
-    ArrowRight: GameAction.MOVE_RIGHT,
+    KeyD: InputAction.MOVE_RIGHT,
+    ArrowRight: InputAction.MOVE_RIGHT,
 
-    KeyS: GameAction.SOFT_DROP,
-    ArrowDown: GameAction.SOFT_DROP,
+    KeyS: InputAction.SOFT_DROP,
+    ArrowDown: InputAction.SOFT_DROP,
 
-    KeyW: GameAction.ROTATE_CW,
-    ArrowUp: GameAction.ROTATE_CW,
-    Space: GameAction.ROTATE_CW,
+    KeyW: InputAction.ROTATE_CW,
+    ArrowUp: InputAction.ROTATE_CW,
+    Space: InputAction.ROTATE_CW,
 });
 
 export default class InputService {
@@ -64,21 +59,23 @@ export default class InputService {
 
     nextFrame() {
         if (!this.#isActive) {
-            return this.#createEmptyFrame();
+            return InputFrame.empty();
         }
 
-        const pressed = this.#pendingActions.splice(0);
+        const pressed = this.#pendingActions;
+        this.#pendingActions = [];
 
-        return {
+        return new InputFrame({
             pressed,
+
             held: {
-                moveLeft: this.#isActionHeld(GameAction.MOVE_LEFT),
+                moveLeft: this.#isActionHeld(InputAction.MOVE_LEFT),
 
-                moveRight: this.#isActionHeld(GameAction.MOVE_RIGHT),
+                moveRight: this.#isActionHeld(InputAction.MOVE_RIGHT),
 
-                softDrop: this.#isActionHeld(GameAction.SOFT_DROP),
+                softDrop: this.#isActionHeld(InputAction.SOFT_DROP),
             },
-        };
+        });
     }
 
     #handleKeyDown = (event) => {
