@@ -1,33 +1,37 @@
 class EventBus {
-  #listeners;
+    #listeners;
 
-  constructor() {
-    this.#listeners = {};
-  }
-
-  addEvent(event, callback) {
-    if (!this.#listeners[event]) {
-      this.#listeners[event] = [];
+    constructor() {
+        this.#listeners = {};
     }
 
-    this.#listeners[event].push(callback);
-  }
+    addEvent(event, callback) {
+        if (!this.#listeners[event]) {
+            this.#listeners[event] = [];
+        }
 
-  deleteEvent(event, callback) {
-    if (!this.#listeners[event]) return;
+        this.#listeners[event].push(callback);
+    }
 
-    this.#listeners[event] = this.#listeners[event].filter(
-      (func) => func !== callback,
-    );
-  }
+    deleteEvent(event, callback) {
+        if (!this.#listeners[event]) {
+            return;
+        }
 
-  call(event, ...data) {
-    if (!this.#listeners[event]) return;
+        this.#listeners[event] = this.#listeners[event].filter(
+            (func) => func !== callback,
+        );
+    }
 
-    this.#listeners[event].forEach((callback) => {
-      callback(...data);
-    });
-  }
+    call(event, ...data) {
+        if (!this.#listeners[event]) {
+            return;
+        }
+
+        this.#listeners[event].forEach((callback) => {
+            callback(...data);
+        });
+    }
 }
 
 export default new EventBus();

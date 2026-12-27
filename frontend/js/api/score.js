@@ -1,20 +1,20 @@
 import client from "./client.js";
 
 export async function getLeaderboard() {
-  const result = await client("/scores/leaderboard", {
-    method: "GET",
-  });
+    const result = await client("/scores/leaderboard", {
+        method: "GET",
+    });
 
-  return result;
+    return result;
 }
 
 export async function createScore(newScore) {
-  const createScoreRequest = { Value: newScore };
+    const createScoreRequest = { Value: newScore };
 
-  const result = await client("/scores", {
-    method: "POST",
-    body: JSON.stringify(createScoreRequest),
-  });
+    const result = await client("/scores", {
+        method: "POST",
+        body: JSON.stringify(createScoreRequest),
+    });
 
-  return result;
+    return result;
 }
