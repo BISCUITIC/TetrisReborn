@@ -1,0 +1,16 @@
+{
+    "compilerOptions": {
+        "target": "ES2022",
+        "module": "ESNext",
+        "moduleResolution": "bundler",
+        "rootDir": ".",
+        "outDir": "./dist",
+        "strict": true,
+        "allowJs": true,
+        "checkJs": false,
+        "noEmitOnError": true,
+        "skipLibCheck": true
+    },
+    "include": ["**/*.ts", "js/game/engine/core/Engine.ts"],
+    "exclude": ["node_modules", "dist"]
+}
