@@ -1,25 +1,35 @@
+import { GameRenderer } from "./ports/GameRenderer";
+import { InputHandler } from "./ports/InputHandler";
+import { GameEngine } from "../game/engine/core/GameEngine";
+import { ReplayRecorder } from "./ports/ReplayRecorder";
+
+const TICK_DURATION = 1000 / 60;
+
 export default class GameController {
-    #gameEngine;
-
-    #inputHandler;
-    #gameRenderer;
-
-    #replayRecorder;
+    readonly #gameEngine: GameEngine;
+    readonly #inputHandler: InputHandler;
+    readonly #gameRenderer: GameRenderer;
+    readonly #replayRecorder: ReplayRecorder;
 
     #accumulator = 0;
-    #lastTimestamp = null;
-    #animationFrameId = null;
+    #lastTimestamp: number | null = null;
+    #animationFrameId: number | null = null;
 
     #isRunning = false;
 
-    constructor(gameEngine, inputHandler, gameRenderer, replayRecorder) {
+    constructor(
+        gameEngine: GameEngine,
+        inputHandler: InputHandler,
+        gameRenderer: GameRenderer,
+        replayRecorder: ReplayRecorder,
+    ) {
         this.#gameEngine = gameEngine;
         this.#inputHandler = inputHandler;
         this.#gameRenderer = gameRenderer;
         this.#replayRecorder = replayRecorder;
     }
 
-    start() {
+    start(): void {
         if (this.#isRunning) {
             return;
         }
@@ -32,7 +42,7 @@ export default class GameController {
         this.#animationFrameId = requestAnimationFrame(this.#loop);
     }
 
-    pause() {
+    pause(): void {
         if (!this.#isRunning) {
             return;
         }
@@ -42,11 +52,13 @@ export default class GameController {
         this.#accumulator = 0;
         this.#lastTimestamp = null;
 
-        cancelAnimationFrame(this.#animationFrameId);
-        this.#animationFrameId = null;
+        if (this.#animationFrameId !== null) {
+            cancelAnimationFrame(this.#animationFrameId);
+            this.#animationFrameId = null;
+        }
     }
 
-    #loop = (currentTimestamp) => {
+    #loop = (currentTimestamp: number): void => {
         if (!this.#isRunning) {
             return;
         }
@@ -62,11 +74,9 @@ export default class GameController {
 
         while (this.#accumulator >= TICK_DURATION) {
             const inputFrame = this.#inputHandler.nextFrame();
-
             const tickResult = this.#gameEngine.tick(inputFrame);
 
             this.#replayRecorder.record(inputFrame);
-
             this.#accumulator -= TICK_DURATION;
 
             if (tickResult.isGameOver) {
@@ -76,7 +86,6 @@ export default class GameController {
         }
 
         this.#gameRenderer.render(this.#gameEngine.getSnapshot());
-
         this.#animationFrameId = requestAnimationFrame(this.#loop);
     };
 }
