@@ -1,6 +1,6 @@
 import type { GameBoard } from "../board/GameBoard";
 import type { Tetromino } from "../tetromino/Tetromino";
-import { getOccupiedBoardCells } from "../tetromino/TetrominoCells";
+import { getOccupiedBoardCells } from "../tetromino/TetrominoGeometry";
 
 export class CollisionResolver {
     canPlace(tetromino: Tetromino, board: GameBoard): boolean {
