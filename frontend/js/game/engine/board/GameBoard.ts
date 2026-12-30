@@ -1,6 +1,6 @@
-import type { TetraminoType } from "../tetramino/Tetramino";
+import type { TetrominoType } from "../tetromino/Tetromino";
 
-export type CellType = TetraminoType | null;
+export type CellType = TetrominoType | null;
 
 export interface GameBoard {
     readonly width: number;

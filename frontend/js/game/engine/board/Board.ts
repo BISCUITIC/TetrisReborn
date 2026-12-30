@@ -4,7 +4,7 @@ export class Board implements GameBoard {
     readonly width: number;
     readonly height: number;
 
-    #grid: CellType[][];
+    readonly #grid: CellType[][];
 
     constructor(width: number = 10, height: number = 20) {
         this.width = width;
@@ -21,8 +21,11 @@ export class Board implements GameBoard {
 
     getCell(x: number, y: number): CellType {
         if (!this.isInside(x, y)) {
-            return null;
+            throw new RangeError(
+                `Cell coordinates (${x}, ${y}) are outside the board.`,
+            );
         }
+
         return this.#grid[y][x];
     }
 }
