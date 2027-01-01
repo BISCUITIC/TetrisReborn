@@ -1,4 +1,4 @@
-import type { Tetromino, TetrominoType } from "../tetromino/Tetromino";
+import type { Tetromino } from "../tetromino/Tetromino";
 import type { Board } from "../board/Board";
 import type { RandomizerState } from "../randomizer/RandomizerState";
 
@@ -8,7 +8,6 @@ export interface GameState {
     readonly board: Board;
 
     activeTetromino: Tetromino | null;
-    nextTetrominos: TetrominoType[];
 
     score: number;
     linesCleared: number;
