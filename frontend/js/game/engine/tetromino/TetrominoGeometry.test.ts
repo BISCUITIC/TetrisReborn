@@ -1,8 +1,6 @@
-import { describe, expect, it } from "vitest";
-
 import type { Tetromino, TetrominoType, TetrominoRotation } from "./Tetromino";
-
 import { getShapeOffsets, getOccupiedBoardCells } from "./TetrominoGeometry";
+import { describe, expect, it } from "vitest";
 
 const tetrominoTypes: TetrominoType[] = ["I", "O", "T", "S", "Z", "J", "L"];
 

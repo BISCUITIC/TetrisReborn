@@ -1,7 +1,7 @@
-import { Board } from "../board/Board";
-import { Tetromino } from "./../tetromino/Tetromino";
+import type { Tetromino } from "../tetromino/Tetromino";
 import { CollisionResolver } from "./CollisionResolver";
 import { describe, expect, it } from "vitest";
+import { Board } from "../board/Board";
 
 describe("canPlace", () => {
     const outsideCases: {
