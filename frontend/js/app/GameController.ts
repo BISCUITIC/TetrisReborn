@@ -34,6 +34,8 @@ export default class GameController {
             return;
         }
 
+        this.#gameEngine.start();
+
         this.#isRunning = true;
 
         this.#accumulator = 0;
@@ -79,7 +81,7 @@ export default class GameController {
             this.#replayRecorder.record(inputFrame);
             this.#accumulator -= TICK_DURATION;
 
-            if (tickResult.isGameOver) {
+            if (tickResult.status === "gameOver") {
                 this.pause();
                 return;
             }

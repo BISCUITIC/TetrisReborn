@@ -1,11 +1,13 @@
-import { InputFrame } from "../input/InputFrame";
-import { GameSnapshot } from "./GameSnapshot";
+import type { InputFrame } from "../input/InputFrame";
+import type { GameSnapshot } from "./GameSnapshot";
+import type { GameStatus } from "./GameState";
 
 export interface TickResult {
-    readonly isGameOver: boolean;
+    readonly status: GameStatus;
 }
 
 export interface GameEngine {
+    start(): void;
     tick(inputFrame: InputFrame): TickResult;
     getSnapshot(): GameSnapshot;
 }
