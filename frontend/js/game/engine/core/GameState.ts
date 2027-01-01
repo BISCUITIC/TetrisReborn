@@ -1,5 +1,6 @@
 import type { Tetromino, TetrominoType } from "../tetromino/Tetromino";
 import type { Board } from "../board/Board";
+import type { RandomizerState } from "../randomizer/RandomizerState";
 
 export type GameStatus = "ready" | "playing" | "gameOver";
 
@@ -13,4 +14,6 @@ export interface GameState {
     linesCleared: number;
 
     status: GameStatus;
+
+    randomizerState: RandomizerState;
 }
